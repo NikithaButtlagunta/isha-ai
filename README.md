@@ -31,7 +31,7 @@ The application combines a Python-based backend, a React frontend, local languag
 ## Project Structure
 
 ```text
-ai-learning-phase/
+isha-ai/
 │
 ├── backend/
 │   ├── main.py
@@ -68,7 +68,7 @@ Local databases, private documents, model data, and virtual environments are exc
 
 Install the following before running the application:
 
-- Python 3.11 or later (a compatible Python environment is required).
+- Python 3.14.6(a compatible Python environment is required).
 - Node.js and npm.
 - Ollama.
 - Git.
@@ -78,11 +78,9 @@ Install the following before running the application:
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd ai-learning-phase
+git clone https://github.com/NikithaButtlagunta/isha-ai.git
+cd isha-ai
 ```
-
-Replace `YOUR_GITHUB_REPOSITORY_URL` with the actual repository URL.
 
 ### 2. Create and activate a Python environment
 
