@@ -1,9 +1,8 @@
-
 # Isha AI — Personal AI Assistant
 
-Isha AI is a locally running personal AI assistant built with Python, FastAPI, React, and Ollama. It combines conversational AI, persistent memory, and document retrieval in one application.
+Isha AI is a locally hosted personal AI assistant built with **Python, FastAPI, React, and Ollama**. It combines conversational AI, persistent memory, and retrieval-augmented generation (RAG) in a single application.
 
-The project explores how locally hosted language models can work with long-term memory, conversation history, and retrieval-augmented generation (RAG).
+The project explores how locally hosted language models can interact with long-term user memory, conversation history, document retrieval, and callable tools to create a more context-aware AI assistant.
 
 ## Features
 
@@ -14,7 +13,7 @@ The project explores how locally hosted language models can work with long-term 
 - **Document Processing:** Load PDF, DOCX, and TXT documents.
 - **AI Tools:** Use calculator, current-time, and document-search tools.
 - **Web Interface:** Interact with the assistant through a React frontend.
-- **Local Processing:** Run the language model and application locally without requiring a hosted LLM API.
+- **Local Model Execution:** Run the language model through Ollama without requiring a hosted LLM API.
 
 ## Technology Stack
 
@@ -61,7 +60,7 @@ isha-ai/
 └── README.md
 ```
 
-Local databases, uploaded documents, vector indexes, virtual environments, and other runtime data are maintained separately and excluded from version control.
+Local databases, uploaded documents, vector indexes, virtual environments, and runtime data are maintained separately and excluded from version control.
 
 ## Prerequisites
 
@@ -83,14 +82,14 @@ cd isha-ai
 
 ### 2. Create and activate a Python virtual environment
 
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
-macOS/Linux:
+**macOS/Linux:**
 
 ```bash
 python -m venv .venv
@@ -113,9 +112,9 @@ python -m pip install -r requirements-dev.txt
 
 ### 4. Install and configure Ollama
 
-Install Ollama from:
+Download and install Ollama:
 
-https://ollama.com/
+[https://ollama.com/](https://ollama.com/)
 
 Download the Llama 3.2 model:
 
@@ -141,17 +140,17 @@ uvicorn backend.main:app --reload --port 8000
 
 Backend address:
 
-http://localhost:8000
+[http://localhost:8000](http://localhost:8000)
 
 Health check:
 
-http://localhost:8000/health
+[http://localhost:8000/health](http://localhost:8000/health)
 
 ### 6. Start the frontend
 
 Open a second terminal:
 
-```powershell
+```bash
 cd frontend
 npm install
 npm run dev
@@ -159,7 +158,7 @@ npm run dev
 
 Open the local frontend address displayed by Vite, normally:
 
-http://localhost:5173
+[http://localhost:5173](http://localhost:5173)
 
 ## Running Tests
 
@@ -168,7 +167,7 @@ The project uses Pytest for unit tests, memory reliability tests, and API integr
 Run the complete test suite from the project root:
 
 ```bash
-pytest -v
+python -m pytest -v
 ```
 
 Check installed dependency consistency:
@@ -177,13 +176,13 @@ Check installed dependency consistency:
 python -m pip check
 ```
 
-The current development test suite contains 34 passing tests.
+The current development test suite contains **34 passing tests**.
 
 ## How It Works
 
 1. The React frontend sends user messages to the FastAPI backend.
 2. The backend processes requests through the chatbot agent.
-3. Ollama provides responses using the locally hosted Llama 3.2 model.
+3. Ollama generates responses using the locally hosted Llama 3.2 model.
 4. SQLite stores persistent user memories and conversation-related information.
 5. ChromaDB stores document embeddings for semantic retrieval.
 6. LangChain connects the model, tools, document retrieval, and conversation workflows.
@@ -192,9 +191,9 @@ The current development test suite contains 34 passing tests.
 
 Isha AI is designed for local execution.
 
-The language model runs through Ollama on the user's machine. Application memory is stored in SQLite, and document embeddings are maintained in a local ChromaDB index.
+The language model runs through Ollama on the user's machine. Application memory is stored in SQLite, while document embeddings are maintained in a local ChromaDB index.
 
-Users should keep private documents, database files, credentials, and local environment files out of public version control.
+Private documents, database files, credentials, and local environment files should be kept out of public version control. Users should also review any external services or dependencies they configure before using sensitive information.
 
 ## Future Improvements
 
@@ -212,4 +211,4 @@ Isha AI is an actively developed personal AI assistant. Its core conversational,
 
 **Nikitha Buttlagunta**
 
-GitHub: https://github.com/NikithaButtlagunta
+GitHub: [https://github.com/NikithaButtlagunta](https://github.com/NikithaButtlagunta)
