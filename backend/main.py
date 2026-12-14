@@ -96,14 +96,23 @@ RETIREMENT_RE = re.compile(
 )
 
 
+
 def get_target_keywords(statement):
     """
     Extract the subject from a retirement statement.
 
+    Return the subject as one complete phrase so that
+    multiword names are matched together.
+
     Examples:
-        I no longer use Java. -> ['java']
-        I stopped using Python. -> ['python']
-        I no longer work at ABC. -> ['abc']
+        I no longer use Java.
+        -> ['java']
+
+        I stopped using Python.
+        -> ['python']
+
+        I no longer work at Sparc Technology Services.
+        -> ['sparc technology services']
     """
 
     text = str(statement).lower().strip()
@@ -122,19 +131,18 @@ def get_target_keywords(statement):
         r"\bleft my job\b",
         r"\bquit my job\b",
         r"\banymore\b",
+        r"\bused to\b",
         r"\bi\b",
         r"\bmy\b",
         r"\bthe\b",
         r"\bthat\b",
         r"\bplease\b",
-        r"\bused to\b",
         r"\buse\b",
         r"\busing\b",
         r"\bknow\b",
     ]
 
     for pattern in patterns:
-
         text = re.sub(
             pattern,
             " ",
@@ -168,23 +176,35 @@ def get_target_keywords(statement):
         "previous",
         "previously",
         "historical",
+        "at",
+        "for",
+        "with",
+        "from",
+        "in",
+        "on",
+        "by",
+        "of",
+        "a",
+        "an",
     }
 
-    keywords = []
+    subject_words = []
 
     for word in words:
-
         word = word.strip(
             ".,!?;:\"'()[]{}"
         ).lower()
 
         if word and word not in ignored:
+            subject_words.append(word)
 
-            if word not in keywords:
-                keywords.append(word)
+    if not subject_words:
+        return []
 
-    return keywords
+    # Keep the subject together as one phrase.
+    subject_phrase = " ".join(subject_words)
 
+    return [subject_phrase]
 
 # =====================================================
 # SKILL TRANSITION HELPER

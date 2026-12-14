@@ -1,16 +1,74 @@
-\# React + Vite\
-\
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.\
-\
-Currently, two official plugins are available:\
-\
-\- [@vitejs/plugin-react]\(https\://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc]\(https\://oxc.rs)\
-\- [@vitejs/plugin-react-swc]\(https\://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC]\(https\://swc.rs/)\
-\
-\## React Compiler\
-\
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation]\(https\://react.dev/learn/react-compiler/installation).\
-\
-\## Expanding the Oxlint configuration\
-\
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template]\(https\://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.\
+# Isha AI - Frontend
+
+This directory contains the React-based user interface for Isha AI, a locally running personal AI assistant.
+
+The frontend communicates with the Python FastAPI backend and provides an interface for interacting with the AI assistant.
+
+## Technology Stack
+
+- React
+- JavaScript
+- CSS
+- Vite
+
+## Requirements
+
+- Node.js
+- npm
+- Running Isha AI backend
+- Ollama running with the Llama 3.2 model
+
+## Installation
+
+From the project root:
+
+    cd frontend
+    npm install
+
+## Development
+
+Start the Vite development server:
+
+    npm run dev
+
+Open the local URL displayed by Vite. The default address is:
+
+http://localhost:5173
+
+## Production Build
+
+Create an optimized production build:
+
+    npm run build
+
+The generated production files are placed in the `dist/` directory.
+
+To preview the production build locally:
+
+    npm run preview
+
+## Backend Connection
+
+The frontend communicates with the FastAPI backend running at:
+
+http://localhost:8000
+
+Start the backend separately from the project root:
+
+    uvicorn backend.main:app --reload --port 8000
+
+## Development Checks
+
+Run the frontend linter:
+
+    npm run lint
+
+Run the production build:
+
+    npm run build
+
+## Project
+
+Isha AI is a personal AI assistant developed using locally hosted language models, persistent memory, and document retrieval.
+
+Main project documentation: [Root README](../README.md)

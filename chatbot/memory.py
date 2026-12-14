@@ -278,6 +278,41 @@ class Memory:
 
         return bool(HISTORICAL_RE.search(str(content)))
 
+    @staticmethod
+    def _extract_skill_transition(content):
+        """
+        Identify explicit changes such as "switched from Java to Python".
+        Returns (old_skill, new_skill), or None.
+        """
+
+        text = str(content).lower()
+
+        patterns = [
+            (
+                r"\b(?:switch(?:ed|ing)?|change(?:d|ing)?|"
+                r"move(?:d|ing)?)\s+from\s+"
+                r"([a-z][a-z0-9+#.]*)\s+to\s+"
+                r"([a-z][a-z0-9+#.]*)\b"
+            ),
+            (
+                r"\breplace(?:d|ing)?\s+"
+                r"([a-z][a-z0-9+#.]*)\s+with\s+"
+                r"([a-z][a-z0-9+#.]*)\b"
+            ),
+        ]
+
+        for pattern in patterns:
+            match = re.search(pattern, text)
+
+            if match:
+                old_skill = match.group(1).rstrip(".")
+                new_skill = match.group(2).rstrip(".")
+
+                if old_skill != new_skill:
+                    return old_skill, new_skill
+
+        return None
+
     # =====================================================
     # FACT IDENTIFICATION
     # =====================================================
@@ -301,12 +336,22 @@ class Memory:
             ):
                 return "job_role"
 
-            if re.search(
-                r"\b(company|employer|work at|"
-                r"working at|employed at)\b",
-                text
-            ):
-                return "employer"
+            employer_match = re.search(
+                r"\b(?:work(?:ing)?\s+at|employed\s+at|"
+                r"(?:my\s+)?(?:company|employer)\s+(?:is|:))\s+"
+                r"([^.!?;]+)",
+                text,
+            )
+
+            if employer_match:
+                employer_name = re.sub(
+                    r"\s+",
+                    " ",
+                    employer_match.group(1),
+                ).strip(" ,.-")
+
+                if employer_name:
+                    return f"employer:{employer_name}"
 
         if category == "education":
 
@@ -340,6 +385,11 @@ class Memory:
                 return "primary_goal"
 
         if category == "skills":
+
+            transition = Memory._extract_skill_transition(text)
+
+            if transition:
+                return f"skill:{transition[1]}"
 
             skill_match = re.search(
                 r"\b(?:use|know|uses|knows|using|"
@@ -514,6 +564,36 @@ class Memory:
                 """,
                 (category,)
             ).fetchall()
+
+            # Explicit skill transitions archive only the old skill.
+            # Other skills (for example SQL) remain active.
+            if category == "skills" and not historical:
+                transition = self._extract_skill_transition(content)
+
+                if transition:
+                    old_skill, new_skill = transition
+                    old_slot = f"skill:{old_skill}"
+
+                    for row in rows:
+                        if (
+                            row["role"] != role
+                            or not row["is_active"]
+                        ):
+                            continue
+
+                        if self._fact_slot(
+                            "skills",
+                            row["content"]
+                        ) == old_slot:
+                            self.connection.execute(
+                                """
+                                UPDATE messages
+                                SET is_active = 0
+                                WHERE id = ?
+                                """,
+                                (row["id"],)
+                            )
+
 
             matches = [
                 row for row in rows

@@ -299,10 +299,16 @@ class MemoryManager:
         ):
             return "preferences"
 
+
         if re.search(
             r"\b(i work as|i now work as|i currently work as|"
             r"i am working as|i'm working as|i work at|"
             r"i now work at|i currently work at|i work for|"
+            r"i no longer work at|i no longer work for|"
+            r"i no longer working at|i no longer working for|"
+            r"i stopped working at|i stopped working for|"
+            r"i left my job at|i left my job with|"
+            r"i quit my job at|i quit my job with|"
             r"i previously worked|i used to work|i formerly worked|"
             r"my current job is|my current role is|my job is|"
             r"my role is|my profession is|i am no longer working as|"
@@ -515,14 +521,14 @@ class MemoryManager:
         result["category"] = category
         result["confidence"] = confidence
 
-        if self.is_historical_statement(text):
-            result["action"] = "historical"
-            result["reason"] = "historical_fact"
-            return result
-
         if self.is_correction(text):
             result["action"] = "correction"
             result["reason"] = "correction_detected"
+            return result
+
+        if self.is_historical_statement(text):
+            result["action"] = "historical"
+            result["reason"] = "historical_fact"
             return result
 
         result["action"] = "save"

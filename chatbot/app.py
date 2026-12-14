@@ -41,12 +41,17 @@ GENERIC_TARGET_WORDS = {
 
 def get_target_keywords(statement):
     """
-    Extract the subject from forgetting or retirement statements.
+    Extract meaningful subject keywords from forgetting or retirement statements.
+
+    Generic words such as "at", "work", and "no longer" are excluded so
+    they cannot cause unrelated memories to match.
 
     Examples:
         I no longer use Java. -> ['java']
         Forget that I know Java. -> ['java']
         I stopped using Python. -> ['python']
+        I no longer work at Sparc Technology Services.
+            -> ['sparc', 'technology', 'services']
     """
 
     text = str(statement).lower().strip()
@@ -84,19 +89,30 @@ def get_target_keywords(statement):
     for pattern in phrases_to_remove:
         text = re.sub(pattern, " ", text, flags=re.IGNORECASE)
 
-    words = re.findall(r"[a-zA-Z0-9+#.]+", text)
-
     ignored_words = {
-        "no", "longer", "stopped", "don't", "do", "not",
-        "work", "working", "left", "quit", "skill", "skills",
-        "job", "role", "old", "former", "previous",
-        "previously", "historical",
+        "a", "an", "the", "i", "im", "i'm", "ive", "i've",
+        "my", "me", "mine", "am", "is", "are", "was", "were",
+        "be", "been", "being", "do", "does", "did",
+        "no", "not", "longer", "anymore", "now", "currently",
+        "actually", "really", "just", "that", "this", "to",
+        "of", "in", "on", "at", "for", "with", "from",
+        "into", "and", "or", "but", "as", "have", "has", "had",
+        "work", "works", "working", "left", "quit", "stopped",
+        "stop", "job", "role", "position", "skill", "skills",
+        "goal", "goals", "want", "would", "like", "prefer",
+        "pursuing", "studying", "study", "learn", "learning",
+        "experience", "experienced", "skilled", "myself",
+        "previous", "previously", "former", "formerly",
+        "historical", "history", "old", "outdated", "past",
+        "information", "details", "company", "employer",
+        "forget", "remove", "delete", "memory", "memories",
+        "know", "use", "uses", "using", "used",
     }
 
     keywords = []
 
-    for word in words:
-        word = word.strip(".,!?;:\"'()[]{}").lower()
+    for word in re.findall(r"[a-zA-Z0-9+#.]+", text):
+        word = word.strip(".").lower()
 
         if (
             word
@@ -107,6 +123,26 @@ def get_target_keywords(statement):
             keywords.append(word)
 
     return keywords
+
+
+def _matches_all_target_keywords(content, keywords):
+    """
+    Require every extracted subject keyword to occur in a memory.
+
+    Memory.find_active_memories() uses OR matching for keyword lists.
+    This additional check prevents a generic partial match from being
+    archived when a retirement request names a multiword subject.
+    """
+
+    content_tokens = {
+        token.strip(".").lower()
+        for token in re.findall(r"[a-zA-Z0-9+#.]+", str(content))
+        if token.strip(".")
+    }
+
+    return bool(keywords) and all(
+        keyword in content_tokens for keyword in keywords
+    )
 
 
 # =========================================================
@@ -320,10 +356,18 @@ def retire_outdated_memories(statement, category, memory):
         role="user",
     )
 
-    print(f"[Matching active memories: {len(matches)}]")
+    # find_active_memories() performs OR matching. Keep only records
+    # containing every subject keyword before archiving anything.
+    matches = [
+        item
+        for item in matches
+        if _matches_all_target_keywords(item["content"], keywords)
+    ]
+
+    print(f"[Matching active memories after target verification: {len(matches)}]")
 
     if not matches:
-        print("[No matching active memories found.]")
+        print("[No sufficiently specific matching active memories found.]")
         return []
 
     archived_ids = []

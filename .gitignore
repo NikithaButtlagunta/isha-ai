@@ -48,3 +48,12 @@ htmlcov/
 # Local backup copies
 *_backup.py
 *_before_*.py
+
+# SQLite runtime files
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+
+# Temporary source snapshots
+tools_source.txt

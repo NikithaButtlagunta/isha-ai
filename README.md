@@ -1,19 +1,20 @@
+
 # Isha AI — Personal AI Assistant
 
-Isha AI is a locally running personal AI assistant designed to provide conversational assistance, long-term memory, document search, and intelligent information retrieval.
+Isha AI is a locally running personal AI assistant built with Python, FastAPI, React, and Ollama. It combines conversational AI, persistent memory, and document retrieval in one application.
 
-The application combines a Python-based backend, a React frontend, local language models, and persistent storage to create a personal AI workspace.
+The project explores how locally hosted language models can work with long-term memory, conversation history, and retrieval-augmented generation (RAG).
 
 ## Features
 
-- **AI Conversation:** Interact with a locally hosted language model.
-- **Long-Term Memory:** Store, retrieve, update, and manage personal information using SQLite.
-- **Memory Management:** Support memory categories, corrections, historical records, and forgetting requests.
-- **Retrieval-Augmented Generation (RAG):** Search personal documents using semantic retrieval.
-- **Document Processing:** Load and process TXT, PDF, and DOCX files.
-- **AI Tools:** Calculator, current-time retrieval, and document-search functionality.
-- **Local AI Processing:** Use Ollama to run language models locally.
-- **Modern Web Interface:** React-based interface for interacting with Isha AI.
+- **AI Conversation:** Chat with a locally hosted Llama 3.2 model through Ollama.
+- **Long-Term Memory:** Store and retrieve user information using SQLite.
+- **Memory Management:** Support memory updates, corrections, historical information, and forgetting.
+- **Document Search:** Retrieve relevant information from indexed documents using semantic search.
+- **Document Processing:** Load PDF, DOCX, and TXT documents.
+- **AI Tools:** Use calculator, current-time, and document-search tools.
+- **Web Interface:** Interact with the assistant through a React frontend.
+- **Local Processing:** Run the language model and application locally without requiring a hosted LLM API.
 
 ## Technology Stack
 
@@ -25,18 +26,16 @@ The application combines a Python-based backend, a React frontend, local languag
 | AI Framework | LangChain |
 | Vector Database | ChromaDB |
 | Embeddings | Hugging Face Sentence Transformers |
-| Long-Term Memory | SQLite |
+| Persistent Memory | SQLite |
 | Document Processing | PyPDF, python-docx |
+| Testing | Pytest |
 
 ## Project Structure
 
 ```text
 isha-ai/
-│
 ├── backend/
-│   ├── main.py
-│   └── __init__.py
-│
+│   └── main.py
 ├── chatbot/
 │   ├── agent.py
 │   ├── app.py
@@ -47,31 +46,31 @@ isha-ai/
 │   ├── memory.py
 │   ├── memory_manager.py
 │   ├── model.py
-│   ├── rag.py
 │   ├── tools.py
 │   └── vector_store.py
-│
 ├── frontend/
-│   ├── public/
 │   ├── src/
+│   ├── public/
 │   ├── package.json
-│   └── vite.config.js
-│
+│   └── README.md
+├── tests/
+├── .gitignore
+├── pytest.ini
 ├── requirements.txt
-├── README.md
-└── .gitignore
+├── requirements-dev.txt
+└── README.md
 ```
 
-Local databases, private documents, model data, and virtual environments are excluded from version control.
+Local databases, uploaded documents, vector indexes, virtual environments, and other runtime data are maintained separately and excluded from version control.
 
 ## Prerequisites
 
-Install the following before running the application:
+Install the following before running the project:
 
-- Python 3.14.6(a compatible Python environment is required).
-- Node.js and npm.
-- Ollama.
-- Git.
+- Python 3.14.6
+- Node.js and npm
+- Ollama
+- Git
 
 ## Installation and Setup
 
@@ -82,17 +81,34 @@ git clone https://github.com/NikithaButtlagunta/isha-ai.git
 cd isha-ai
 ```
 
-### 2. Create and activate a Python environment
+### 2. Create and activate a Python virtual environment
+
+Windows PowerShell:
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
+macOS/Linux:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
 ### 3. Install Python dependencies
 
-```powershell
-pip install -r requirements.txt
+For application use:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+For development and testing:
+
+```bash
+python -m pip install -r requirements-dev.txt
 ```
 
 ### 4. Install and configure Ollama
@@ -101,17 +117,23 @@ Install Ollama from:
 
 https://ollama.com/
 
-Download the language model:
+Download the Llama 3.2 model:
 
 ```bash
 ollama pull llama3.2
 ```
 
-Make sure Ollama is running locally.
+Verify that the model is available:
+
+```bash
+ollama list
+```
+
+Keep Ollama running while using Isha AI.
 
 ### 5. Start the backend
 
-From the project root:
+From the project root, with the virtual environment activated:
 
 ```bash
 uvicorn backend.main:app --reload --port 8000
@@ -121,13 +143,13 @@ Backend address:
 
 http://localhost:8000
 
-API documentation:
+Health check:
 
-http://localhost:8000/docs
+http://localhost:8000/health
 
 ### 6. Start the frontend
 
-Open another terminal:
+Open a second terminal:
 
 ```powershell
 cd frontend
@@ -135,47 +157,59 @@ npm install
 npm run dev
 ```
 
-Frontend address:
+Open the local frontend address displayed by Vite, normally:
 
 http://localhost:5173
+
+## Running Tests
+
+The project uses Pytest for unit tests, memory reliability tests, and API integration tests.
+
+Run the complete test suite from the project root:
+
+```bash
+pytest -v
+```
+
+Check installed dependency consistency:
+
+```bash
+python -m pip check
+```
+
+The current development test suite contains 34 passing tests.
 
 ## How It Works
 
 1. The React frontend sends user messages to the FastAPI backend.
-2. The backend processes requests through the AI agent.
-3. Ollama provides local language-model inference.
-4. SQLite stores persistent conversational memories.
-5. ChromaDB supports document indexing and semantic retrieval.
-6. LangChain integrates the language model, tools, and retrieval workflow.
-7. The backend returns responses to the frontend.
+2. The backend processes requests through the chatbot agent.
+3. Ollama provides responses using the locally hosted Llama 3.2 model.
+4. SQLite stores persistent user memories and conversation-related information.
+5. ChromaDB stores document embeddings for semantic retrieval.
+6. LangChain connects the model, tools, document retrieval, and conversation workflows.
 
-## Privacy and Data Storage
+## Local Data and Privacy
 
-Isha AI is designed around local processing and locally stored information.
+Isha AI is designed for local execution.
 
-- Ollama runs the language model locally.
-- SQLite stores application memories.
-- ChromaDB stores document embeddings.
-- Personal documents are maintained locally.
-- Sensitive databases and local configuration files are excluded from Git.
+The language model runs through Ollama on the user's machine. Application memory is stored in SQLite, and document embeddings are maintained in a local ChromaDB index.
 
-Local processing does not automatically guarantee complete privacy; external integrations and application configuration should also be reviewed.
+Users should keep private documents, database files, credentials, and local environment files out of public version control.
 
 ## Future Improvements
 
-- Enhanced conversational intelligence.
-- Improved memory retrieval and contextual understanding.
-- Additional AI tools and automation.
-- More advanced document understanding.
-- Improved user experience and interface features.
-- Expanded AI and machine-learning capabilities.
+- Improve conversational memory retrieval and reasoning.
+- Expand the available AI tools.
+- Enhance document understanding and retrieval.
+- Improve automated testing and application monitoring.
+- Add further AI-powered personal productivity features.
 
 ## Project Status
 
-Isha AI is an actively developed personal AI assistant. Its backend, frontend, memory management, document retrieval, and local model integration are being developed incrementally.
+Isha AI is an actively developed personal AI assistant. Its core conversational, memory, document retrieval, and tool workflows have been implemented and tested.
 
 ## Author
 
 **Nikitha Buttlagunta**
 
-Personal AI Assistant Project — Isha AI
+GitHub: https://github.com/NikithaButtlagunta

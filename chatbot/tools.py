@@ -518,8 +518,6 @@ def search_documents(query: str) -> str:
     """
 
     try:
-        query_lower = query.lower()
-
         requested_companies = detect_requested_companies(
             query
         )
@@ -945,12 +943,16 @@ def search_memory(
 
                 if len(result) >= 4:
 
-                    content = result[2]
+                    # Memory.search_memory() returns:
+                    # (role, content, score, category)
+
+                    content = result[1]
                     result_category = result[3]
 
                 elif len(result) >= 2:
 
                     content = result[1]
+
                     result_category = (
                         selected_category or "general"
                     )
