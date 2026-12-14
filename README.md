@@ -1,3 +1,7 @@
+## Application Preview
+
+![Isha AI Application](frontend/public/isha-ai-screenshot.png)
+
 # Isha AI — Personal AI Assistant
 
 Isha AI is a locally hosted personal AI assistant built with **Python, FastAPI, React, and Ollama**. It combines conversational AI, persistent memory, and retrieval-augmented generation (RAG) in a single application.
