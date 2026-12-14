@@ -1,4 +1,4 @@
-![alt text](image-1.png)
+![Isha AI System Architecture](image-1.png)
 
 What my code actually implements
 1. React → FastAPI: The frontend sends messages to the /chat endpoint.
